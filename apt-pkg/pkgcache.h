@@ -348,7 +348,9 @@ struct pkgCache::Version {
     off_t Size; // These are the .deb size
     map_ptrloc InstalledSize;
     unsigned short Hash;
-    unsigned short ID;
+    // Widened from unsigned short: large/merged repositories (e.g. multiple
+    // big RPM-MD repos) can hold far more than 65535 total versions.
+    unsigned int ID;
     unsigned char Priority;
 };
 

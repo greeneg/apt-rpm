@@ -188,7 +188,7 @@ string flNoExtension(string File) {
 
 string flUnCompressed(string File) {
     string Ext = flExtension(File);
-    if (Ext == "gz" or Ext == "bz2") {
+    if (Ext == "gz" or Ext == "bz2" or Ext == "zst") {
         return flNoExtension(File);
     }
     return File;
