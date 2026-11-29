@@ -49,6 +49,8 @@ The var directory structure is as follows:
 		       http
 		       file
 		       gzip
+		       bzip2
+		       zstd
 		       copy
 ```
 
