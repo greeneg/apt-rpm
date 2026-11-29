@@ -99,7 +99,8 @@ repomdXML::repomdXML(const string File) : Path(File) {
 
         n = NULL;
         RealPath = Path;
-        if (flExtension(Path) == "gz" || flExtension(Path) == "bz2") {
+        if (flExtension(Path) == "gz" || flExtension(Path) == "bz2" ||
+            flExtension(Path) == "zst") {
             Path = Path.substr(0, Path.size() - flExtension(Path).size() - 1);
             n = XmlFindNode(Node, "open-checksum");
         } else {

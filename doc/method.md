@@ -318,22 +318,41 @@ The methods supplied by the stock apt are:
 * copy - (internal) For copying files around the filesystem
 * file - For local files
 * gzip - (internal) For decompression
+* bzip2 - (internal) For decompression
+* zstd - (internal) For decompression
 * http - For HTTP servers
 * https - For HTTPS servers (TLS via OpenSSL)
 
-The two internal methods, copy and gzip, are used by the acquire code to
-parallize and simplify the automatic decompression of package files as
-well as copying package files around the file system. Both methods can
-be seen to act the same except that one decompresses on the fly. APT
-uses them by generating a copy URI that is formed identically to a file
-URI. The destination file is send as normal. The method then takes the
-file specified by the URI and writes it to the destination file. A
-typical set of operations may be:
+The internal methods, copy, gzip, bzip2 and zstd, are used by the
+acquire code to parallize and simplify the automatic decompression of
+package files as well as copying package files around the file system.
+All four methods can be seen to act the same except that copy performs
+no decompression while gzip, bzip2 and zstd each decompress on the fly
+using their respective format. APT uses them by generating a copy URI
+that is formed identically to a file URI. The destination file is send
+as normal. The method then takes the file specified by the URI and
+writes it to the destination file. A typical set of operations may be:
 
 ```
 http://foo.com/Packages.gz -> /bar/Packages.gz
 gzip:/bar/Packages.gz -> /bar/Packages.decomp
 rename Packages.decomp to /final/Packages
+```
+
+or, for a bzip2-compressed index:
+
+```
+http://foo.com/Packages.bz2 -> /bar/Packages.bz2
+bzip2:/bar/Packages.bz2 -> /bar/Packages.decomp
+rename Packages.decomp to /final/Packages
+```
+
+or, for a zstd-compressed index:
+
+```
+http://foo.com/primary.xml.zst -> /bar/primary.xml.zst
+zstd:/bar/primary.xml.zst -> /bar/primary.xml.decomp
+rename primary.xml.decomp to /final/primary.xml
 ```
 
 The http method implements a fully featured HTTP/1.1 client that

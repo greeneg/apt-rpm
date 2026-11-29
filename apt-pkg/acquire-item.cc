@@ -362,6 +362,9 @@ void pkgAcqIndex::Done(string Message, off_t Size, string AcqHash,
     } else if (ComprMeth == "bz2") {
         Desc.URI = "bzip2:" + FileName;
         Mode = "bzip2";
+    } else if (ComprMeth == "zst") {
+        Desc.URI = "zstd:" + FileName;
+        Mode = "zstd";
     } else {
         Desc.URI = "copy:" + FileName;
         Mode = "copy";
