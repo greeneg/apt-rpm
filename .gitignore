@@ -56,6 +56,7 @@ methods/http
 methods/https
 methods/rsh
 methods/ssh
+methods/xz
 methods/zstd
 
 po/*.pot

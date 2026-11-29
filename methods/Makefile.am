@@ -1,7 +1,7 @@
 AM_CPPFLAGS = -DGPG=\"@GPG@\"
 
 methodsdir=${libdir}/apt/methods
-methods_PROGRAMS = cdrom copy file ftp gpg gzip bzip2 zstd http https rsh ssh
+methods_PROGRAMS = cdrom copy file ftp gpg gzip bzip2 zstd xz http https rsh ssh
 
 LDADD = ../apt-pkg/libapt-pkg.la
 
@@ -12,6 +12,7 @@ gpg_SOURCES = gpg.cc
 gzip_SOURCES = gzip.cc
 bzip2_SOURCES = $(gzip_SOURCES)
 zstd_SOURCES = $(gzip_SOURCES)
+xz_SOURCES = $(gzip_SOURCES)
 rsh_SOURCES = rsh.cc rsh.h
 ssh_SOURCES = $(rsh_SOURCES)
 
