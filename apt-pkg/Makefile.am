@@ -6,7 +6,7 @@ pkgconfigdir = $(libdir)/pkgconfig
 pkgconfig_DATA = libapt-pkg.pc
 
 libapt_pkg_la_LIBADD = @RPM_LIBS@
-libapt_pkg_la_LDFLAGS = -version-info 3:1:0
+libapt_pkg_la_LDFLAGS = -version-info 4:0:0
 
 AM_CPPFLAGS = -DLIBDIR=\"$(libdir)\" -DPKGDATADIR=\"$(pkgdatadir)\"
 AM_CPPFLAGS += -DLOCALEDIR=\"$(localedir)\" -DAPT_DOMAIN=\"$(PACKAGE)\"
