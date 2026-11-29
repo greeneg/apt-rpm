@@ -365,6 +365,9 @@ void pkgAcqIndex::Done(string Message, off_t Size, string AcqHash,
     } else if (ComprMeth == "zst") {
         Desc.URI = "zstd:" + FileName;
         Mode = "zstd";
+    } else if (ComprMeth == "xz") {
+        Desc.URI = "xz:" + FileName;
+        Mode = "xz";
     } else {
         Desc.URI = "copy:" + FileName;
         Mode = "copy";

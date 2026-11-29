@@ -51,6 +51,7 @@ The var directory structure is as follows:
 		       gzip
 		       bzip2
 		       zstd
+		       xz
 		       copy
 ```
 
